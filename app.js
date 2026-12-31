@@ -41,12 +41,16 @@ function tell(i) {
   b.style.setProperty('--c', s.color); b.innerHTML = `<strong>${s.name}</strong><p>${s.value}</p>`;
   if (!still) b.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'ease-out' });
 }
+// Mỗi lá có thêm một bản sao nằm trên nhân vật, hiện dần khi lá vòng ra trước. Nhờ vậy lá đi qua áo choàng không bị bật lớp đột ngột
+const veil = SERVICES.map((sv, i) => { const v = document.createElement('div'); v.className = 'oc veil'; v.setAttribute('aria-hidden', 'true'); v.innerHTML = cardFace(sv); v.style.top = oc[i].style.top; v.onclick = () => oc[i].click(); stage.append(v); return v; });
 function place(t) {
   oc.forEach((c, i) => {
     const a = ang + i * Math.PI * 2 / N, z = Math.sin(a), x = Math.cos(a) * Rx * grow, y = z * Ry + Math.sin(t * 1.3 + i * 2) * 7 + (1 - grow) * 60;
     const end = mode === 'spin' ? Math.max(0, spin.u - .7) / .3 : mode === 'throw' ? 1 : 0, lit = i === cur ? 1 + .14 * end : 1, k = (.8 + z * .22) * lit * (.3 + .7 * grow);
     c.style.transform = `translate3d(${x + px * (8 + z * 14)}px,${y + py * 8}px,0) perspective(700px) rotateY(${Math.cos(a) * -34}deg) rotateZ(${Math.cos(a) * 7}deg) scale(${k})`;
-    c.style.zIndex = z < 0 ? 1 : 3; c.style.opacity = grow * (i !== cur ? 1 - .45 * end : 1); c.style.visibility = grow < .03 ? 'hidden' : 'visible';
+    const dim = grow * (i !== cur ? 1 - .45 * end : 1), q = Math.min(1, Math.max(0, z / .7 + .5)), near = q * q * (3 - 2 * q), v = veil[i];
+    c.style.zIndex = 1; c.style.opacity = dim; c.style.visibility = grow < .03 ? 'hidden' : 'visible';
+    v.style.transform = c.style.transform; v.style.opacity = dim * near; v.style.visibility = grow < .03 || !near ? 'hidden' : 'visible'; v.style.pointerEvents = near > .5 ? 'auto' : 'none';
   });
 }
 
