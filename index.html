@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phùng Khánh - Dịch vụ công nghệ</title>
+<meta name="description" content="Kiểm thử bảo mật và tấn công thử nghiệm (hacker mũ trắng), cứu hộ mã nguồn, triển khai VPS, tự động hoá và AI Agent, thiết kế Web và App. Rút một lá bài để xem giải pháp.">
+<meta name="theme-color" content="#1C1508">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,500;1,600&family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#dich-vu">Tới danh sách dịch vụ</a>
+<header>
+  <a class="brand" href="#top">Phùng Khánh</a>
+  <nav aria-label="Điều hướng chính">
+    <a href="#van-de">Vấn đề</a><a href="#dich-vu">Dịch vụ</a><a href="#quy-trinh">Quy trình</a>
+    <a class="key" href="https://portfolio.phungkhanh.info/" target="_blank" rel="noopener">Portfolio</a><a class="key" href="bao-gia.html">Báo giá</a>
+    <a class="call" href="#lien-he">Liên hệ</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="glow" aria-hidden="true"></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="stage" id="stage">
+    <svg class="ring" viewBox="0 0 600 600" aria-hidden="true" id="ring"></svg>
+    <div class="figure" id="figure" role="img" aria-label="Phùng Khánh đội mũ nâu, tay chạm vành mũ, khoác áo da nâu, áo choàng bay trong gió giữa năm lá bài">
+      <img src="assets/nhan-vat-tinh.webp" width="1680" height="1100" alt="">
+      <canvas id="nv" aria-hidden="true"></canvas>
+    </div>
+    <div id="orbit"></div>
+  </div>
+  <div class="intro">
+    <h1>Rút một lá bài, Gỡ đúng vấn đề</h1>
+    <p>Bảo mật, hacker mũ trắng kiểm thử, cứu hộ mã nguồn, vận hành máy chủ, AI Agent và thiết kế Web, App. Một đầu mối, từ ý tưởng đến vận hành.</p>
+    <div class="act">
+      <button id="draw" class="btn" type="button">Rút bài</button>
+      <a class="btn ghost" href="#van-de">Tôi đang gặp vấn đề</a>
+    </div>
+    <div class="told" id="told"></div>
+  </div>
+</section>
+
+<section class="ask" id="van-de">
+  <div class="wrap">
+    <h2>Bạn đang gặp vấn đề nào?</h2>
+    <p class="say">Chọn một tình trạng, lá bài phù hợp sẽ lật lên.</p>
+    <div class="askgrid">
+      <div class="picks" role="group" aria-label="Chọn tình trạng" id="picks"></div>
+      <div class="answer" id="answer" aria-live="polite"></div>
+    </div>
+    <div class="unsure">
+      <p><strong>Chưa rõ tình trạng?</strong> Gửi mã nguồn để khám tổng quan, nhận báo cáo và đề xuất hướng xử lý trước khi làm.</p>
+      <a class="btn ghost" href="#lien-he">Gửi dự án để khám</a>
+    </div>
+  </div>
+</section>
+
+<section class="deck" id="dich-vu">
+  <div class="wrap">
+    <h2>Năm lá bài, Năm giải pháp</h2>
+    <div class="hand" id="hand"></div>
+    <div class="now" id="now" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="how" id="quy-trinh">
+  <div class="wrap howgrid">
+    <div class="howhead">
+      <h2>Cách tôi làm việc cùng bạn</h2>
+      <p class="say">Phạm vi và chi phí được xác nhận trước khi triển khai.</p>
+    </div>
+    <ol>
+      <li><h3>Khám</h3><p>Tìm hiểu mục tiêu, xem hiện trạng, ký NDA khi cần.</p><em>Bạn nhận báo cáo tổng quan</em></li>
+      <li><h3>Báo giá</h3><p>Tư vấn thứ tự ưu tiên theo mục tiêu kinh doanh, chốt hạng mục cần làm.</p><em>Bạn nhận danh sách và báo giá</em></li>
+      <li><h3>Thực hiện</h3><p>Bạn xem bản chạy thử và theo dõi tiến độ từng hạng mục.</p><em>Bạn nhận bản chạy thử</em></li>
+      <li><h3>Bàn giao</h3><p>Nghiệm thu cùng nhau, hướng dẫn sử dụng.</p><em>Bạn nhận sản phẩm, mã nguồn và tài liệu</em></li>
+    </ol>
+  </div>
+</section>
+
+<section class="work" id="portfolio">
+  <div class="wrap workgrid">
+    <div>
+      <h2>Người cầm bài!</h2>
+      <p class="lead">Tôi đang giữ vai trò CTO, trực tiếp thiết kế kiến trúc và bàn giao hệ thống ERP, CRM, AI Agent. Bạn làm việc với một đầu mối, từ thiết kế, lập trình, bảo mật, kiểm thử tấn công (hacker mũ trắng) đến máy chủ và tự động hoá.</p>
+      <dl class="years"><div><dt>Lập trình</dt><dd>Hơn 10 năm</dd></div><div><dt>Digital Marketing</dt><dd>Hơn 5 năm</dd></div></dl>
+      <div class="act"><a class="btn" href="https://portfolio.phungkhanh.info/" target="_blank" rel="noopener">Xem Portfolio</a></div>
+    </div>
+    <a class="shot" href="https://portfolio.phungkhanh.info/" target="_blank" rel="noopener" aria-label="Mở Portfolio tại portfolio.phungkhanh.info"><span><i></i><i></i><i></i>portfolio.phungkhanh.info</span><img src="assets/portfolio.webp" width="1440" height="900" alt="Trang đầu Portfolio của Phùng Khánh" loading="lazy"></a>
+  </div>
+</section>
+
+<section class="end" id="lien-he">
+  <div class="wrap endgrid">
+    <div class="seat"><img id="bow" src="assets/lien-he.webp" width="1100" height="1644" alt="Phùng Khánh đội mũ nâu, mặc áo khoác da, một tay ngửa ra mời" loading="lazy"></div>
+    <div>
+      <h2>Đến lượt bạn ra bài</h2>
+      <p class="say">Đưa tôi bài toán, chúng ta cùng giải.</p>
+      <p class="lead">Lá bài nào giải quyết nỗi đau của bạn?</p>
+      <div class="name">
+        <strong>Phùng Khánh</strong>
+        <a href="tel:0355617534"><span>Điện thoại</span>0355 617 534</a>
+        <a href="mailto:phungkhanh.freelancer@gmail.com"><span>Email</span>phungkhanh.freelancer@gmail.com</a>
+        <a href="https://portfolio.phungkhanh.info"><span>Portfolio</span>portfolio.phungkhanh.info</a>
+      </div>
+      <div class="act"><a class="btn" href="tel:0355617534">Gọi ngay</a><a class="btn ghost" href="mailto:phungkhanh.freelancer@gmail.com?subject=T%C6%B0%20v%E1%BA%A5n%20d%E1%BB%B1%20%C3%A1n">Gửi email</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><b>Phùng Khánh</b><nav aria-label="Liên kết cuối trang"><a href="#dich-vu">Dịch vụ</a><a href="bao-gia.html">Báo giá</a><a href="https://portfolio.phungkhanh.info/" target="_blank" rel="noopener">Portfolio</a><a href="tel:0355617534">0355 617 534</a></nav></div></footer>
+
+<dialog id="reveal" aria-labelledby="rv-name">
+  <button class="x" type="button" id="close" aria-label="Đóng">×</button>
+  <div class="rv"><div class="rvcard" id="rvcard"></div><div class="rvinfo" id="rvinfo"></div></div>
+</dialog>
+<script src="data.js"></script>
+<script src="cards.js"></script>
+<script src="nhan-vat-anh.js"></script>
+<script src="nhan-vat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
