@@ -140,6 +140,7 @@ const NhanVat = (() => {
     const w = Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, 1.5)), hh = Math.round(w * 1100 / 1680);
     if (w && cv.width !== w) { cv.width = w; cv.height = hh; }
     T += dt; const rv = T > 2.95 ? 1 : ease(1.3, 2.9, T), gt = ease(.05, 1.7, T) * (1 - ease(2.9, 4.1, T)), fl = T < 2.5 ? 0 : Math.max(0, 1 - (T - 2.5) / .9);
+    if (rv >= 1 && api.onshown) { api.onshown(); api.onshown = null; }
     api.rush = gt; api.entering = T < 4.4; if (T > 1.4 && T < 3.1) gust = 1;
     g += (gust - g) * Math.min(1, dt * 2.2); ph += dt * (1.15 + g * 1.9);
     const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255); col = col.map((v, i) => v + (c[i] - v) * Math.min(1, dt * 2.5));

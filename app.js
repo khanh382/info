@@ -11,7 +11,10 @@ let accent = SERVICES[0].color, aura = accent;
 // Có WebGL: hiện ra qua cổng phép. Không có: ảnh tĩnh hiện dần. Giảm chuyển động: hiện ngay.
 const figure = $('#figure'), plain = how => { figure.classList.remove('live'); figure.classList.add(how); };
 NhanVat.onready = () => { if (still) return; NhanVat.draw(0, 0, 0, aura); figure.classList.add('live'); };
-NhanVat.onlost = () => plain('shown');
+NhanVat.onlost = () => { plain('shown'); document.documentElement.classList.remove('cho'); };
+// Chữ dưới tiêu đề banner chỉ hiện sau khi nhân vật đã hiện đủ
+const moChu = () => document.documentElement.classList.remove('cho');
+NhanVat.onshown = moChu; if (!NhanVat.ok) setTimeout(moChu, 2800);
 if (still) plain('shown'); else if (!NhanVat.ok) plain('fade'); else if (NhanVat.ready) NhanVat.onready();
 // aura: màu hoạ tiết phía sau; accent: màu nút bấm
 function setAura(c) { if (c === aura) return; aura = c; $('#hero').style.setProperty('--aura', c); }
