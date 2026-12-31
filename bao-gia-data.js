@@ -42,7 +42,7 @@ const QUOTE = {
  "terms": [
   [
    "Đơn giá",
-   "Tính bằng Việt Nam đồng, chưa bao gồm thuế GTGT (nếu có). Giá ghi “Từ” được chốt theo độ phức tạp sau khi khám, trước khi làm."
+   "Tính bằng Việt Nam đồng, chưa bao gồm thuế GTGT (nếu có)."
   ],
   [
    "Thanh toán",

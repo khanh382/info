@@ -131,7 +131,7 @@ const NhanVat = (() => {
   im.src = NV_ANH;
   cv.addEventListener('webglcontextlost', () => { api.ready = api.entering = false; api.onlost && api.onlost(); });
   let ph = 0, g = 0, col = [.88, .69, .35];
-  // Nhịp xuất hiện (giây): bài xoay một mình, cổng mở, người hiện từ dưới lên, loé sáng, cổng tắt
+  // Nhịp xuất hiện (giây): vòng sáng hiện ngay và sáng dần cùng lúc bài xoay, người hiện từ dưới lên, loé sáng, cổng tắt
   const ease = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
   let T = 0;
   // gust: 0 gió nhẹ, 1 gió mạnh khi rút bài
@@ -139,8 +139,8 @@ const NhanVat = (() => {
     if (!api.ready) return;
     const w = Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, 1.5)), hh = Math.round(w * 1100 / 1680);
     if (w && cv.width !== w) { cv.width = w; cv.height = hh; }
-    T += dt; const rv = T > 3.75 ? 1 : ease(2.1, 3.7, T), gt = ease(1.3, 2.1, T) * (1 - ease(3.7, 4.9, T)), fl = T < 3.3 ? 0 : Math.max(0, 1 - (T - 3.3) / .9);
-    api.rush = gt; api.entering = T < 5.2; if (T > 2.2 && T < 3.9) gust = 1;
+    T += dt; const rv = T > 2.95 ? 1 : ease(1.3, 2.9, T), gt = ease(.05, 1.7, T) * (1 - ease(2.9, 4.1, T)), fl = T < 2.5 ? 0 : Math.max(0, 1 - (T - 2.5) / .9);
+    api.rush = gt; api.entering = T < 4.4; if (T > 1.4 && T < 3.1) gust = 1;
     g += (gust - g) * Math.min(1, dt * 2.2); ph += dt * (1.15 + g * 1.9);
     const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255); col = col.map((v, i) => v + (c[i] - v) * Math.min(1, dt * 2.5));
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);

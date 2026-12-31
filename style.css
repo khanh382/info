@@ -109,3 +109,8 @@ dialog::backdrop{background:#0e0a03d9}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 /* Cormorant mặc định dùng số kiểu cổ, "1" trông như chữ I */
 svg text,ol li::before,.say,.check,.fit,.now p,ol em{font-variant-numeric:lining-nums!important}
+.brand{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}.brand img{flex:none;width:30px;height:30px}@media(max-width:360px){.brand{gap:6px;font-size:16px}.brand img{width:24px;height:24px}}
+header nav a{white-space:nowrap}@media(max-width:420px){header .wrap{gap:8px}header nav{gap:10px}header .brand{font-size:16px;gap:7px}header .brand img{width:26px;height:26px}header nav .call{padding:0 9px}}@media(max-width:340px){header .brand{font-size:15px}header nav{gap:8px}header nav a{font-size:13px}header .brand img{display:none}}
+@media(max-width:760px){header nav .call{display:none}}@media(max-width:340px){header .brand img{display:block}}
+@media(max-width:760px){header nav a[href*="portfolio."]{border:1px solid var(--gold);border-radius:6px;padding:0 14px;color:var(--gold);min-height:40px}}@media(max-width:340px){header nav a[href*="portfolio."]{padding:0 9px}}
+@media(max-width:760px){header nav a[href*="portfolio."]{order:1}}
